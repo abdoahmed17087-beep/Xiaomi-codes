@@ -3,708 +3,253 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>أكواد شاومي الاحترافية</title>
+    <title>دليل أكواد فودافون الشامل 2026</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            /* الخلفية البرتقالية الثابتة */
-            --bg-gradient: linear-gradient(135deg, #1a0a00, #331400, #ff6900, #331400, #1a0a00);
-            --card-bg: rgba(30, 10, 0, 0.6);
-            --card-border: rgba(255, 105, 0, 0.4);
-            --text-main: #ffffff;
-            --text-muted: #dcd6d0;
-            --accent-color: #ff6900;
-            --accent-hover: #ff8533;
-            --code-bg: #0c0500;
-            --code-text: #34d399;
+            --voda-red: #e60000;
+            --voda-dark: #000000;
+            --voda-grey: #333333;
+            --text-light: #ffffff;
+            --accent-hover: #ff1a1a;
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Cairo', sans-serif;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
 
         body {
-            background: var(--bg-gradient);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 24px;
-            color: var(--text-main);
-            background-size: 400% 400%;
-            animation: gradientAnimation 12s ease infinite;
-        }
-
-        @keyframes gradientAnimation {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
+            background: linear-gradient(135deg, #000, #400, #000);
+            background-attachment: fixed;
+            color: var(--text-light);
+            padding: 20px;
+            line-height: 1.6;
         }
 
         .container {
-            width: 100%;
-            max-width: 600px;
-            background: rgba(0, 0, 0, 0.5);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            border: 1px solid var(--card-border);
-            border-radius: 28px;
-            padding: 40px 28px;
-            box-shadow: 0 25px 50px -12px rgba(255, 105, 0, 0.3);
-            margin-bottom: 20px;
+            max-width: 800px;
+            margin: 0 auto;
         }
 
         header {
             text-align: center;
-            margin-bottom: 40px;
+            padding: 40px 0;
+            background: rgba(230, 0, 0, 0.1);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(230, 0, 0, 0.3);
         }
 
-        header h1 {
-            font-size: 2.2rem;
-            font-weight: 700;
-            background: linear-gradient(to right, #ffffff, var(--accent-color));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 8px;
-            letter-spacing: -0.5px;
+        header h1 { font-size: 2.5rem; color: var(--voda-red); text-shadow: 0 0 15px rgba(230,0,0,0.5); }
+
+        .search-box {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: none;
+            margin-bottom: 25px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .section-title {
+            background: var(--voda-red);
+            padding: 10px 20px;
+            border-radius: 8px;
+            margin: 30px 0 15px;
+            font-size: 1.3rem;
             display: flex;
             align-items: center;
-            justify-content: center;
+            gap: 10px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
             gap: 15px;
         }
 
-        .xiaomi-logo-img {
-            width: 55px;
-            height: 55px;
-            object-fit: contain;
-            filter: drop-shadow(0 0 8px rgba(255, 105, 0, 0.7));
-            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        header h1:hover .xiaomi-logo-img {
-            transform: scale(1.08);
-        }
-
-        header p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-        }
-
-        .buttons-wrapper {
+        .code-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 15px;
+            transition: 0.3s;
             display: flex;
             flex-direction: column;
-            gap: 18px;
-        }
-
-        .dropdown-container {
-            position: relative;
-        }
-
-        .menu-btn {
-            width: 100%;
-            background: rgba(35, 15, 0, 0.85);
-            border: 1.5px solid rgba(255, 105, 0, 0.5);
-            color: var(--text-main);
-            padding: 18px 24px;
-            border-radius: 18px;
-            font-size: 1.05rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-            text-align: right;
-            display: flex;
-            align-items: center;
             justify-content: space-between;
         }
 
-        .menu-btn:hover {
-            background: var(--accent-color);
-            color: #020617;
-            border-color: transparent;
-            transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(255, 105, 0, 0.4);
+        .code-card:hover {
+            background: rgba(230, 0, 0, 0.1);
+            transform: translateY(-5px);
+            border-color: var(--voda-red);
         }
 
-        .menu-btn span {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
+        .service-name { font-weight: 700; color: #fff; margin-bottom: 10px; font-size: 1.05rem; }
 
-        .menu-btn .arrow {
-            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .menu-btn.active .arrow {
-            transform: rotate(180deg);
-        }
-
-        .dropdown-content {
-            display: none;
-            background: rgba(20, 8, 0, 0.95);
-            backdrop-filter: blur(12px);
-            padding: 22px;
-            margin-top: 10px;
-            border-radius: 18px;
-            border: 1px solid rgba(255, 105, 0, 0.2);
-            animation: slideDown 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-            transform-origin: top;
-        }
-
-        @keyframes slideDown {
-            from {
-                opacity: 0;
-                transform: scaleY(0.95) translateY(-5px);
-            }
-            to {
-                opacity: 1;
-                transform: scaleY(1) translateY(0);
-            }
-        }
-
-        .code-box-wrapper {
-            position: relative;
-            margin-top: 4px;
-            margin-bottom: 14px;
-        }
-
-        .code-box {
-            background-color: var(--code-bg);
-            color: var(--code-text);
-            padding: 14px 20px;
-            border-radius: 12px;
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 1.35rem;
-            font-weight: bold;
-            text-align: center;
-            letter-spacing: 1.5px;
-            border: 1px solid rgba(52, 211, 153, 0.2);
-        }
-
-        .copy-btn {
-            position: absolute;
-            left: 12px;
-            top: 50%;
-            transform: translateY(-50%);
-            background: var(--accent-color);
-            color: #ffffff;
-            border: none;
+        .code-display {
+            background: #1a1a1a;
+            color: var(--voda-red);
+            padding: 10px;
             border-radius: 8px;
-            padding: 6px 14px;
-            font-size: 0.8rem;
-            font-weight: 700;
+            text-align: center;
+            font-family: monospace;
+            font-size: 1.2rem;
+            font-weight: bold;
+            letter-spacing: 1px;
             cursor: pointer;
-            transition: all 0.2s ease;
+            position: relative;
+            border: 1px solid #333;
         }
 
-        .copy-btn:hover {
-            background: #ffffff;
-            color: #020617;
-            box-shadow: 0 0 12px rgba(255, 105, 0, 0.6);
-        }
+        .code-display:active { transform: scale(0.95); }
 
-        .desc-box {
-            font-size: 0.93rem;
-            color: var(--text-muted);
-            line-height: 1.6;
+        .copy-hint {
+            font-size: 0.7rem;
+            color: #888;
+            text-align: center;
+            margin-top: 5px;
         }
 
         footer {
             text-align: center;
-            font-size: 0.8rem;
-            color: rgba(255, 255, 255, 0.5);
-            margin-top: 32px;
-            letter-spacing: 0.5px;
+            margin-top: 50px;
+            padding: 20px;
+            color: #666;
+            border-top: 1px solid #222;
         }
 
-        .icon {
-            font-size: 1.25rem;
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.8rem; }
+            .grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <header>
-            <h1>
-                <img src="https://upload.wikimedia.org/wikipedia/commons/2/29/Xiaomi_logo.svg" alt="Xiaomi Logo" class="xiaomi-logo-img">
-                أكواد شاومي
-            </h1>
-            <p>أكواد الاختبارات، الصيانة، ومعلومات الشبكات لهواتف شاومي، ريدمي، وبوكو</p>
-        </header>
+<div class="container">
+    <header>
+        <h1>Vodafone Codes 2026</h1>
+        <p>جميع أكواد فودافون المختصرة في مكان واحد</p>
+    </header>
 
-        <div class="buttons-wrapper">
-            
-            <div class="dropdown-container">
-                <button class="menu-btn" onclick="toggleDropdown('code0', this)">
-                    <span><span class="icon">ℹ️</span> إظهار رقم IMEI</span>
-                    <span class="arrow">▼</span>
-                </button>
-                <div id="code0" class="dropdown-content">
-                    <div class="code-box-wrapper">
-                        <div class="code-box">*#06#</div>
-                        <button class="copy-btn" onclick="copyCode('*#06#', this)">نسخ</button>
-                    </div>
-                    <div class="desc-box">معرفة IMEI وكذلك رقم السيريال الخاص بهاتفك.</div>
-                </div>
-            </div>
+    <input type="text" class="search-box" id="searchInput" placeholder="ابحث عن خدمة (مثلاً: رصيد، نت، فليكس)..." onkeyup="filterCodes()">
 
-            <div class="dropdown-container">
-                <button class="menu-btn" onclick="toggleDropdown('code1', this)">
-                    <span><span class="icon">📅</span> معلومات التقويم</span>
-                    <span class="arrow">▼</span>
-                </button>
-                <div id="code1" class="dropdown-content">
-                    <div class="code-box-wrapper">
-                        <div class="code-box">*#*#225#*#*</div>
-                        <button class="copy-btn" onclick="copyCode('*#*#225#*#*', this)">نسخ</button>
-                    </div>
-                    <div class="desc-box">معرفة معلومات عن التقويم والتواريخ وكذلك الأحداث القادمة.</div>
-                </div>
-            </div>
-
-            <div class="dropdown-container">
-                <button class="menu-btn" onclick="toggleDropdown('code2', this)">
-                    <span><span class="icon">📡</span> خدمات FCM</span>
-                    <span class="arrow">▼</span>
-                </button>
-                <div id="code2" class="dropdown-content">
-                    <div class="code-box-wrapper">
-                        <div class="code-box">*#*#426#*#*</div>
-                        <button class="copy-btn" onclick="copyCode('*#*#426#*#*', this)">نسخ</button>
-                    </div>
-                    <div class="desc-box">فتح شاشة اختبارات FCM للبحث عن مشكلات عدم وصول رسائل SMS.</div>
-                </div>
-            </div>
-
-            <div class="dropdown-container">
-                <button class="menu-btn" onclick="toggleDropdown('code3', this)">
-                    <span><span class="icon">📱</span> معلومات واجهة شاومي والتحديثات</span>
-                    <span class="arrow">▼</span>
-                </button>
-                <div id="code3" class="dropdown-content">
-                    <div class="code-box-wrapper">
-                        <div class="code-box">*#*#4636#*#*</div>
-                        <button class="copy-btn" onclick="copyCode('*#*#4636#*#*', this)">نسخ</button>
-                    </div>
-                    <div class="desc-box">قائمة اختبارات العتاد الداخلي على هواتف شاومي. هنا ستجد معلومات عن هاتفك، اتصال Wi-Fi، رقم IMEI، ونوع اتصال الشبكة.</div>
-                </div>
-            </div>
-
-            <div class="dropdown-container">
-                <button class="menu-btn" onclick="toggleDropdown('code4', this)">
-                    <span><span class="icon">👆</span> اختبارات اللمس (Touch)</span>
-                    <span class="arrow">▼</span>
-                </button>
-                <div id="code4" class="dropdown-content">
-                    <div class="code-box-wrapper">
-                        <div class="code-box">*#*#2664#*#*</div>
-                        <button class="copy-btn" onclick="copyCode('*#*#2664#*#*', this)">نسخ</button>
-                    </div>
-                    <div class="desc-box">يستخدم هذا الكود لعمل اختبارات الشاشة واللمس بهواتف شاومي لمعرفة إذا ما كان يعاني من أي مشكلات.</div>
-                </div>
-            </div>
-
-            <div class="dropdown-container">
-                <button class="menu-btn" onclick="toggleDropdown('code5', this)">
-                    <span><span class="icon">ℹ️</span> معلومات النظام والإصدار</span>
-                    <span class="arrow">▼</span>
-                </button>
-                <div id="code5" class="dropdown-content">
-                    <div class="code-box-wrapper">
-                        <div class="code-box">*#*#0000#*#*</div>
-                        <button class="copy-btn" onclick="copyCode('*#*#0000#*#*', this)">نسخ</button>
-                    </div>
-                    <div class="desc-box">إظهار الكثير من المعلومات على هاتفك مثل رقم الإصدار، إصدار قطع الهاردوير، نظام التشغيل، رقم MEID، وإصدار Baseband.</div>
-                </div>
-            </div>
-
-            <div class="dropdown-container">
-                <button class="menu-btn" onclick="toggleDropdown('code6', this)">
-                    <span><span class="icon">🛠️</span> قائمة الاختبارات الهندسية (CIT)</span>
-                    <span class="arrow">▼</span>
-                </button>
-                <div id="code6" class="dropdown-content">
-                    <div class="code-box-wrapper">
-                        <div class="code-box">*#*#6484#*#*</div>
-                        <button class="copy-btn" onclick="copyCode('*#*#6484#*#*', this)">نسخ</button>
-                    </div>
-                    <div class="desc-box">الدخول إلى قائمة مختلفة من اختبارات هواتف شاومي مثل البطارية، الشاشة، ومستشعر التقارب والمزيد.</div>
-                </div>
-            </div>
-
-            <div class="dropdown-container">
-                <button class="menu-btn" onclick="toggleDropdown('code7', this)">
-                    <span><span class="icon">🔧</span> اختبارات القطع الداخلية</span>
-                    <span class="arrow">▼</span>
-                </button>
-                <div id="code7" class="dropdown-content">
-                    <div class="code-box-wrapper">
-                        <div class="code-box">*#*#64663#*#*</div>
-                        <button class="copy-btn" onclick="copyCode('*#*#64663#*#*', this)">نسخ</button>
-                    </div>
-                    <div class="desc-box">الدخول إلى قائمة لاختبار القطع الداخلية مثل مستشعر الإضاءة، التقارب، الجاذبية، ولمس الحواف.</div>
-                </div>
-            </div>
-
-            <div class="dropdown-container">
-                <button class="menu-btn" onclick="toggleDropdown('code8', this)">
-                    <span><span class="icon">📶</span> ترددات 5G</span>
-                    <span class="arrow">▼</span>
-                </button>
-                <div id="code8" class="dropdown-content">
-                    <div class="code-box-wrapper">
-                        <div class="code-box">*#*#726633#*#*</div>
-                        <button class="copy-btn" onclick="copyCode('*#*#726633#*#*', this)">نسخ</button>
-                    </div>
-                    <div class="desc-box">للتأكد من تفعيل/إيقاف ترددات شبكات الجيل الخامس (5G).</div>
-                </div>
-            </div>
-
-            <div class="dropdown-container">
-                <button class="menu-btn" onclick="toggleDropdown('code9', this)">
-                    <span><span class="icon">📞</span> تفعيل VoLTE</span>
-                    <span class="arrow">▼</span>
-                </button>
-                <div id="code9" class="dropdown-content">
-                    <div class="code-box-wrapper">
-                        <div class="code-box">*#*#86583#*#*</div>
-                        <button class="copy-btn" onclick="copyCode('*#*#86583#*#*', this)">نسخ</button>
-                    </div>
-                    <div class="desc-box">تفعيل خيار الاتصال عبر شبكات الجيل الرابع VoLTE.</div>
-                </div>
-            </div>
-
-            <div class="dropdown-container">
-                <button class="menu-btn" onclick="toggleDropdown('code10', this)">
-                    <span><span class="icon">🌐</span> تفعيل VoWiFi</span>
-                    <span class="arrow">▼</span>
-                </button>
-                <div id="code10" class="dropdown-content">
-                    <div class="code-box-wrapper">
-                        <div class="code-box">*#*#86943#*#*</div>
-                        <button class="copy-btn" onclick="copyCode('*#*#86943#*#*', this)">نسخ</button>
-                    </div>
-                    <div class="desc-box">تفعيل أو إيقاف الاتصال عبر الواي فاي VoWiFi.</div>
-                </div>
-            </div>
-
-            <div class="dropdown-container">
-                <button class="menu-btn" onclick="toggleDropdown('code11', this)">
-                    <span><span class="icon">🔋</span> إحصائيات ومعلومات البطارية</span>
-                    <span class="arrow">▼</span>
-                </button>
-                <div id="code11" class="dropdown-content">
-                    <div class="code-box-wrapper">
-                        <div class="code-box">*#*#6485#*#*</div>
-                        <button class="copy-btn" onclick="copyCode('*#*#6485#*#*', this)">نسخ</button>
-                    </div>
-                    <div class="desc-box">كود مميز لأجهزة شاومي لعرض صحة البطارية، مستوى الشحن، عدد الشحنات، والفولت.</div>
-                </div>
-            </div>
-
-            <div class="dropdown-container">
-                <button class="menu-btn" onclick="toggleDropdown('code12', this)">
-                    <span><span class="icon">🔄</span> اختبارات Loopback</span>
-                    <span class="arrow">▼</span>
-                </button>
-                <div id="code12" class="dropdown-content">
-                    <div class="code-box-wrapper">
-                        <div class="code-box">*#*#0283#*#*</div>
-                        <button class="copy-btn" onclick="copyCode('*#*#0283#*#*', this)">نسخ</button>
-                    </div>
-                    <div class="desc-box">فتح اختبارات Loopback.</div>
-                </div>
-            </div>
-
-            <div class="dropdown-container">
-                <button class="menu-btn" onclick="toggleDropdown('code13', this)">
-                    <span><span class="icon">⚙️</span> قائمة الخدمات</span>
-                    <span class="arrow">▼</span>
-                </button>
-                <div id="code13" class="dropdown-content">
-                    <div class="code-box-wrapper">
-                        <div class="code-box">*#0011#</div>
-                        <button class="copy-btn" onclick="copyCode('*#0011#', this)">نسخ</button>
-                    </div>
-                    <div class="desc-box">الدخول إلى قائمة الخدمات.</div>
-                </div>
-            </div>
-
-            <div class="dropdown-container">
-                <button class="menu-btn" onclick="toggleDropdown('code14', this)">
-                    <span><span class="icon">🎧</span> اختبارات السماعة والمايك</span>
-                    <span class="arrow">▼</span>
-                </button>
-                <div id="code14" class="dropdown-content">
-                    <div class="code-box-wrapper">
-                        <div class="code-box">*#*#289#*#*</div>
-                        <button class="copy-btn" onclick="copyCode('*#*#289#*#*', this)">نسخ</button>
-                    </div>
-                    <div class="desc-box">كود اختبارات السماعة والمايك.</div>
-                </div>
-            </div>
-
-            <div class="dropdown-container">
-                <button class="menu-btn" onclick="toggleDropdown('code15', this)">
-                    <span><span class="icon">🎛️</span> مستشعر التقارب</span>
-                    <span class="arrow">▼</span>
-                </button>
-                <div id="code15" class="dropdown-content">
-                    <div class="code-box-wrapper">
-                        <div class="code-box">*#*#0588#*#*</div>
-                        <button class="copy-btn" onclick="copyCode('*#*#0588#*#*', this)">نسخ</button>
-                    </div>
-                    <div class="desc-box">كود اختبار مستشعر التقارب والتأكد من عمله.</div>
-                </div>
-            </div>
-
-            <div class="dropdown-container">
-                <button class="menu-btn" onclick="toggleDropdown('code16', this)">
-                    <span><span class="icon">🔍</span> اختبارات متنوعة</span>
-                    <span class="arrow">▼</span>
-                </button>
-                <div id="code16" class="dropdown-content">
-                    <div class="code-box-wrapper">
-                        <div class="code-box">*#*#7262626#*#*</div>
-                        <button class="copy-btn" onclick="copyCode('*#*#7262626#*#*', this)">نسخ</button>
-                    </div>
-                    <div class="desc-box">بدء اختبارات مختلفة.</div>
-                </div>
-            </div>
-
-            <div class="dropdown-container">
-                <button class="menu-btn" onclick="toggleDropdown('code17', this)">
-                    <span><span class="icon">📺</span> اختبار الشاشة</span>
-                    <span class="arrow">▼</span>
-                </button>
-                <div id="code17" class="dropdown-content">
-                    <div class="code-box-wrapper">
-                        <div class="code-box">*#*#0#*#*</div>
-                        <button class="copy-btn" onclick="copyCode('*#*#0#*#*', this)">نسخ</button>
-                    </div>
-                    <div class="desc-box">كود اختبار الشاشة (LCD).</div>
-                </div>
-            </div>
-
-            <div class="dropdown-container">
-                <button class="menu-btn" onclick="toggleDropdown('code18', this)">
-                    <span><span class="icon">💡</span> الإضاءة الخلفية</span>
-                    <span class="arrow">▼</span>
-                </button>
-                <div id="code18" class="dropdown-content">
-                    <div class="code-box-wrapper">
-                        <div class="code-box">*#*#0842#*#*</div>
-                        <button class="copy-btn" onclick="copyCode('*#*#0842#*#*', this)">نسخ</button>
-                    </div>
-                    <div class="desc-box">يستخدم لاختبار الإضاءة الخلفية للشاشة للتأكد من عمله بشكل صحيح ومعرفة إذا ما كان هناك نزيف في الشاشة (LED Bleed).</div>
-                </div>
-            </div>
-
-            <div class="dropdown-container">
-                <button class="menu-btn" onclick="toggleDropdown('code19', this)">
-                    <span><span class="icon">🔵</span> اختبار البلوتوث</span>
-                    <span class="arrow">▼</span>
-                </button>
-                <div id="code19" class="dropdown-content">
-                    <div class="code-box-wrapper">
-                        <div class="code-box">*#*#232331#*#*</div>
-                        <button class="copy-btn" onclick="copyCode('*#*#232331#*#*', this)">نسخ</button>
-                    </div>
-                    <div class="desc-box">اختبار اتصال البلوتوث.</div>
-                </div>
-            </div>
-
-            <div class="dropdown-container">
-                <button class="menu-btn" onclick="toggleDropdown('code20', this)">
-                    <span><span class="icon">📍</span> اختبار الموقع الجغرافي</span>
-                    <span class="arrow">▼</span>
-                </button>
-                <div id="code20" class="dropdown-content">
-                    <div class="code-box-wrapper">
-                        <div class="code-box">*#*#1575#*#*</div>
-                        <button class="copy-btn" onclick="copyCode('*#*#1575#*#*', this)">نسخ</button>
-                    </div>
-                    <div class="desc-box">اختبار عمل معلومات الموقع الجغرافية.</div>
-                </div>
-            </div>
-
-            <div class="dropdown-container">
-                <button class="menu-btn" onclick="toggleDropdown('code21', this)">
-                    <span><span class="icon">📶</span> عنوان MAC</span>
-                    <span class="arrow">▼</span>
-                </button>
-                <div id="code21" class="dropdown-content">
-                    <div class="code-box-wrapper">
-                        <div class="code-box">*#*#232338#*#*</div>
-                        <button class="copy-btn" onclick="copyCode('*#*#232338#*#*', this)">نسخ</button>
-                    </div>
-                    <div class="desc-box">إظهار عنوان MAC address لاتصال واي-فاي بهاتفك.</div>
-                </div>
-            </div>
-
-            <div class="dropdown-container">
-                <button class="menu-btn" onclick="toggleDropdown('code22', this)">
-                    <span><span class="icon">⚙️</span> معلومات النظام والدولة</span>
-                    <span class="arrow">▼</span>
-                </button>
-                <div id="code22" class="dropdown-content">
-                    <div class="code-box-wrapper">
-                        <div class="code-box">*#*#1234#*#*</div>
-                        <button class="copy-btn" onclick="copyCode('*#*#1234#*#*', this)">نسخ</button>
-                    </div>
-                    <div class="desc-box">إظهار معلومات عن نظام التشغيل والدولة التابع لها الهاتف.</div>
-                </div>
-            </div>
-
-            <div class="dropdown-container">
-                <button class="menu-btn" onclick="toggleDropdown('code23', this)">
-                    <span><span class="icon">💾</span> معلومات الذاكرة العشوائية</span>
-                    <span class="arrow">▼</span>
-                </button>
-                <div id="code23" class="dropdown-content">
-                    <div class="code-box-wrapper">
-                        <div class="code-box">*#*#3264#*#*</div>
-                        <button class="copy-btn" onclick="copyCode('*#*#3264#*#*', this)">نسخ</button>
-                    </div>
-                    <div class="desc-box">معرفة نوع وإصدار الذاكرة العشوائية (RAM).</div>
-                </div>
-            </div>
-
-            <div class="dropdown-container">
-                <button class="menu-btn" onclick="toggleDropdown('code24', this)">
-                    <span><span class="icon">🧹</span> عمل فورمات للهاتف</span>
-                    <span class="arrow">▼</span>
-                </button>
-                <div id="code24" class="dropdown-content">
-                    <div class="code-box-wrapper">
-                        <div class="code-box">2767*3855#</div>
-                        <button class="copy-btn" onclick="copyCode('2767*3855#', this)">نسخ</button>
-                    </div>
-                    <div class="desc-box">عمل فورمات للهاتف.</div>
-                </div>
-            </div>
-
-            <div class="dropdown-container">
-                <button class="menu-btn" onclick="toggleDropdown('code25', this)">
-                    <span><span class="icon">↩️</span> إعادة ضبط المصنع</span>
-                    <span class="arrow">▼</span>
-                </button>
-                <div id="code25" class="dropdown-content">
-                    <div class="code-box-wrapper">
-                        <div class="code-box">*#*#7780#*#*</div>
-                        <button class="copy-btn" onclick="copyCode('*#*#7780#*#*', this)">نسخ</button>
-                    </div>
-                    <div class="desc-box">كود إعادة ضبط المصنع.</div>
-                </div>
-            </div>
-
-            <div class="dropdown-container">
-                <button class="menu-btn" onclick="toggleDropdown('code26', this)">
-                    <span><span class="icon">📊</span> نظام FTA</span>
-                    <span class="arrow">▼</span>
-                </button>
-                <div id="code26" class="dropdown-content">
-                    <div class="code-box-wrapper">
-                        <div class="code-box">*#*#1111#*#*</div>
-                        <button class="copy-btn" onclick="copyCode('*#*#1111#*#*', this)">نسخ</button>
-                    </div>
-                    <div class="desc-box">معرفة رقم إصدار نظام FTA.</div>
-                </div>
-            </div>
-
-            <div class="dropdown-container">
-                <button class="menu-btn" onclick="toggleDropdown('code27', this)">
-                    <span><span class="icon">🛠️</span> هاردوير FTA</span>
-                    <span class="arrow">▼</span>
-                </button>
-                <div id="code27" class="dropdown-content">
-                    <div class="code-box-wrapper">
-                        <div class="code-box">*#*#2222#*#*</div>
-                        <button class="copy-btn" onclick="copyCode('*#*#2222#*#*', this)">نسخ</button>
-                    </div>
-                    <div class="desc-box">معرفة رقم هاردوير FTA.</div>
-                </div>
-            </div>
-
-            <div class="dropdown-container">
-                <button class="menu-btn" onclick="toggleDropdown('code28', this)">
-                    <span><span class="icon">📁</span> النسخ الاحتياطي</span>
-                    <span class="arrow">▼</span>
-                </button>
-                <div id="code28" class="dropdown-content">
-                    <div class="code-box-wrapper">
-                        <div class="code-box">*#*#273283*255*663282*#*#*</div>
-                        <button class="copy-btn" onclick="copyCode('*#*#273283*255*663282*#*#*', this)">نسخ</button>
-                    </div>
-                    <div class="desc-box">عمل نسخة احتياطية من جميع الملفات والمجلدات المخزنة على ذاكرة الهاتف.</div>
-                </div>
-            </div>
-
-            <div class="dropdown-container">
-                <button class="menu-btn" onclick="toggleDropdown('code29', this)">
-                    <span><span class="icon">🖐️</span> إصدار طبقة اللمس</span>
-                    <span class="arrow">▼</span>
-                </button>
-                <div id="code29" class="dropdown-content">
-                    <div class="code-box-wrapper">
-                        <div class="code-box">*#*#2663#*#*</div>
-                        <button class="copy-btn" onclick="copyCode('*#*#2663#*#*', this)">نسخ</button>
-                    </div>
-                    <div class="desc-box">معرفة رقم إصدار طبقة اللمس على الشاشة.</div>
-                </div>
-            </div>
-
+    <!-- القسم الأول: خدمات عامة -->
+    <h2 class="section-title">⚙️ خدمات الموبايل والشبكة</h2>
+    <div class="grid" id="codesGrid">
+        <div class="code-card">
+            <div class="service-name">معرفة رقمك الخاص</div>
+            <div class="code-display" onclick="copyText('*878#')">*878#</div>
         </div>
-
-        <footer>
-            تم التصميم خصيصاً لأجهزة شاومي
-        </footer>
+        <div class="code-card">
+            <div class="service-name">استعلام عن الرصيد</div>
+            <div class="code-display" onclick="copyText('*868*1#')">*868*1#</div>
+        </div>
+        <div class="code-card">
+            <div class="service-name">تحويل رصيد</div>
+            <div class="code-display" onclick="copyText('*868*2*الرقم*المبلغ#')">*868*2#</div>
+        </div>
+        <div class="code-card">
+            <div class="service-name">سلفني شكراً</div>
+            <div class="code-display" onclick="copyText('*868*3#')">*868*3#</div>
+        </div>
+        <div class="code-card">
+            <div class="service-name">خدمة العملاء</div>
+            <div class="code-display" onclick="copyText('888')">888</div>
+        </div>
+        <div class="code-card">
+            <div class="service-name">إلغاء جميع الأكواد السرية</div>
+            <div class="code-display" onclick="copyText('#002#')">#002*</div>
+        </div>
     </div>
 
-    <script>
-        function toggleDropdown(id, btnElement) {
-            var content = document.getElementById(id);
-            var isVisible = content.style.display === "block";
+    <!-- القسم الثاني: باقات فليكس -->
+    <h2 class="section-title">⭐ باقات فليكس (Flex)</h2>
+    <div class="grid">
+        <div class="code-card">
+            <div class="service-name">فليكس 30 (1100 فليكس)</div>
+            <div class="code-display" onclick="copyText('*030#')">*030#</div>
+        </div>
+        <div class="code-card">
+            <div class="service-name">فليكس 50 (2200 فليكس)</div>
+            <div class="code-display" onclick="copyText('*050#')">*050#</div>
+        </div>
+        <div class="code-card">
+            <div class="service-name">تجديد الباقة الحالية</div>
+            <div class="code-display" onclick="copyText('*225#')">*225#</div>
+        </div>
+        <div class="code-card">
+            <div class="service-name">فليكس اكسترا (3 جنيه)</div>
+            <div class="code-display" onclick="copyText('*880*03#')">*880*03#</div>
+        </div>
+    </div>
 
-            // إخفاء باقي القوائم
-            var allContents = document.getElementsByClassName("dropdown-content");
-            var allBtns = document.getElementsByClassName("menu-btn");
-            
-            for (var i = 0; i < allContents.length; i++) {
-                allContents[i].style.display = "none";
-                allBtns[i].classList.remove("active");
-            }
+    <!-- القسم الثالث: الإنترنت -->
+    <h2 class="section-title">🌐 باقات الإنترنت (Super Mega)</h2>
+    <div class="grid">
+        <div class="code-card">
+            <div class="service-name">باقة 15ج (1500 ميجا)</div>
+            <div class="code-display" onclick="copyText('*2215#')">*2215#</div>
+        </div>
+        <div class="code-card">
+            <div class="service-name">باقة 25ج (2800 ميجا)</div>
+            <div class="code-display" onclick="copyText('*2225#')">*2225#</div>
+        </div>
+        <div class="code-card">
+            <div class="service-name">باقة 65ج (9500 ميجا)</div>
+            <div class="code-display" onclick="copyText('*2265#')">*2265#</div>
+        </div>
+        <div class="code-card">
+            <div class="service-name">إلغاء باقة الإنترنت</div>
+            <div class="code-display" onclick="copyText('*2000*0#')">*2000*0#</div>
+        </div>
+    </div>
 
-            // إظهار أو إخفاء القائمة المحددة
-            if (!isVisible) {
-                content.style.display = "block";
-                btnElement.classList.add("active");
+    <!-- القسم الرابع: هدايا ودقائق مجانية -->
+    <h2 class="section-title">🎁 عروض ودقائق ببلاش</h2>
+    <div class="grid">
+        <div class="code-card">
+            <div class="service-name">10 دقائق مجانية</div>
+            <div class="code-display" onclick="copyText('*90#')">*90#</div>
+        </div>
+        <div class="code-card">
+            <div class="service-name">عرض الـ 365 هدايا</div>
+            <div class="code-display" onclick="copyText('*365#')">*365#</div>
+        </div>
+        <div class="code-card">
+            <div class="service-name">رصيد مجاني</div>
+            <div class="code-display" onclick="copyText('*50#')">*50#</div>
+        </div>
+    </div>
+
+    <footer>
+        <p>موقع دليل أكواد فودافون - تم التصميم بواسطة عبدالله السواح</p>
+    </footer>
+</div>
+
+<script>
+    function copyText(text) {
+        navigator.clipboard.writeText(text).then(() => {
+            alert("تم نسخ الكود: " + text);
+        });
+    }
+
+    function filterCodes() {
+        let input = document.getElementById('searchInput').value.toLowerCase();
+        let cards = document.getElementsByClassName('code-card');
+        
+        for (let i = 0; i < cards.length; i++) {
+            let name = cards[i].getElementsByClassName('service-name')[0].innerText.toLowerCase();
+            if (name.includes(input)) {
+                cards[i].style.display = "";
             } else {
-                content.style.display = "none";
-                btnElement.classList.remove("active");
+                cards[i].style.display = "none";
             }
         }
+    }
+</script>
 
-        // دالة النسخ إلى الحافظة
-        function copyCode(codeText, btn) {
-            navigator.clipboard.writeText(codeText).then(function() {
-                let originalText = btn.innerText;
-                btn.innerText = "تم النسخ!";
-                btn.style.backgroundColor = "#34d399";
-                btn.style.color = "#020617";
-                
-                setTimeout(function() {
-                    btn.innerText = originalText;
-                    btn.style.backgroundColor = "";
-                    btn.style.color = "";
-                }, 2000);
-            });
-        }
-    </script>
 </body>
 </html>
